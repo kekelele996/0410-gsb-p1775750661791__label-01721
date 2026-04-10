@@ -1,0 +1,22 @@
+services:
+  # 用户端 - 南宁市数据可视化大屏
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: Dockerfile
+    container_name: nanning-dashboard
+    ports:
+      - "8083:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - nanning-network
+
+networks:
+  nanning-network:
+    driver: bridge

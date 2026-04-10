@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>南宁市智慧城市数据中心</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-decoration left"></div>
+      <h1 class="header-title">南宁市智慧城市数据中心</h1>
+      <div class="header-decoration right"></div>
+      <div class="header-time">
+        <div class="date" id="currentDate"></div>
+        <div class="time" id="currentTime"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Left Column -->
+      <div class="column column-left">
+        <!-- Card 1: Bar Chart - GDP -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">各区GDP总量</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartGDP"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Line Chart - Population -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">人口增长趋势</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartPopulation"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Area Chart - Investment -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">固定资产投资</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartInvestment"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Column -->
+      <div class="column column-center">
+        <div class="card card-center">
+          <div class="card-header">
+            <span class="card-title">南宁市核心数据总览</span>
+          </div>
+          <div class="card-body">
+            <!-- Core Stats -->
+            <div class="center-stats">
+              <div class="stat-item">
+                <div class="stat-value" data-target="5834.2">0</div>
+                <span class="stat-unit">亿元</span>
+                <div class="stat-label">地区生产总值</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value gold" data-target="887.7">0</div>
+                <span class="stat-unit">万人</span>
+                <div class="stat-label">常住人口</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value green" data-target="98.5">0</div>
+                <span class="stat-unit">%</span>
+                <div class="stat-label">城镇化率</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value purple" data-target="2218">0</div>
+                <span class="stat-unit">km²</span>
+                <div class="stat-label">建成区面积</div>
+              </div>
+            </div>
+            <!-- Map Container -->
+            <div class="map-container">
+              <div class="chart-container" id="chartMap"></div>
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="column column-right">
+        <!-- Card 4: Pie Chart - Industry -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">产业结构分布</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartIndustry"></div>
+          </div>
+        </div>
+
+        <!-- Card 5: Word Cloud - Hot Topics -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">城市热点词云</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartWordCloud"></div>
+          </div>
+        </div>
+
+        <!-- Card 6: Gauge - Comprehensive Index -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">城市发展指数</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chartGauge"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/echarts.min.js"></script>
+  <script src="js/echarts-wordcloud.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
