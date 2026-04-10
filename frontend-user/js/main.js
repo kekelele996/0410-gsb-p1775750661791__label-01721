@@ -41,6 +41,126 @@ const CONFIG = {
 };
 
 // ========================================
+// 年份数据配置
+// ========================================
+const YEAR_DATA = {
+  2021: {
+    coreStats: {
+      gdp: 5120.9,
+      population: 774.2,
+      urbanization: 94.2,
+      area: 2086
+    },
+    gdp: [
+      { name: '青秀区', value: 1580 },
+      { name: '兴宁区', value: 590 },
+      { name: '西乡塘区', value: 800 },
+      { name: '江南区', value: 680 },
+      { name: '良庆区', value: 560 },
+      { name: '邕宁区', value: 360 },
+      { name: '武鸣区', value: 320 }
+    ],
+    population: {
+      years: ['2016', '2017', '2018', '2019', '2020', '2021'],
+      population: [666.1, 685.3, 706.3, 734.5, 751.8, 774.2],
+      growth: [1.8, 2.9, 3.1, 4.0, 2.4, 3.0]
+    },
+    investment: {
+      months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      current: [150, 180, 240, 280, 310, 340, 380, 350, 370, 410, 440, 480],
+      previous: [120, 150, 200, 230, 260, 290, 320, 300, 320, 350, 380, 420]
+    },
+    industry: [
+      { value: 10.5, name: '第一产业' },
+      { value: 32.8, name: '第二产业' },
+      { value: 56.7, name: '第三产业' }
+    ],
+    radar: {
+      nanning: [85, 80, 82, 85, 70, 75],
+      national: [80, 75, 78, 80, 65, 70]
+    },
+    gauge: 78.5
+  },
+  2022: {
+    coreStats: {
+      gdp: 5478.3,
+      population: 798.6,
+      urbanization: 95.8,
+      area: 2152
+    },
+    gdp: [
+      { name: '青秀区', value: 1700 },
+      { name: '兴宁区', value: 635 },
+      { name: '西乡塘区', value: 860 },
+      { name: '江南区', value: 730 },
+      { name: '良庆区', value: 605 },
+      { name: '邕宁区', value: 390 },
+      { name: '武鸣区', value: 350 }
+    ],
+    population: {
+      years: ['2017', '2018', '2019', '2020', '2021', '2022'],
+      population: [685.3, 706.3, 734.5, 751.8, 774.2, 798.6],
+      growth: [2.9, 3.1, 4.0, 2.4, 3.0, 3.2]
+    },
+    investment: {
+      months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      current: [165, 195, 260, 300, 330, 360, 400, 370, 390, 430, 460, 500],
+      previous: [150, 180, 240, 280, 310, 340, 380, 350, 370, 410, 440, 480]
+    },
+    industry: [
+      { value: 9.2, name: '第一产业' },
+      { value: 30.5, name: '第二产业' },
+      { value: 60.3, name: '第三产业' }
+    ],
+    radar: {
+      nanning: [88, 84, 83, 87, 74, 78],
+      national: [82, 77, 79, 82, 67, 72]
+    },
+    gauge: 82.3
+  },
+  2023: {
+    coreStats: {
+      gdp: 5834.2,
+      population: 887.7,
+      urbanization: 98.5,
+      area: 2218
+    },
+    gdp: [
+      { name: '青秀区', value: 1820 },
+      { name: '兴宁区', value: 680 },
+      { name: '西乡塘区', value: 920 },
+      { name: '江南区', value: 780 },
+      { name: '良庆区', value: 650 },
+      { name: '邕宁区', value: 420 },
+      { name: '武鸣区', value: 380 }
+    ],
+    population: {
+      years: ['2018', '2019', '2020', '2021', '2022', '2023'],
+      population: [706.3, 734.5, 751.8, 774.2, 798.6, 887.7],
+      growth: [3.1, 4.0, 2.4, 3.0, 3.2, 3.5]
+    },
+    investment: {
+      months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      current: [180, 210, 280, 320, 350, 380, 420, 390, 410, 450, 480, 520],
+      previous: [165, 195, 260, 300, 330, 360, 400, 370, 390, 430, 460, 500]
+    },
+    industry: [
+      { value: 8.2, name: '第一产业' },
+      { value: 28.5, name: '第二产业' },
+      { value: 63.3, name: '第三产业' }
+    ],
+    radar: {
+      nanning: [92, 88, 85, 90, 78, 82],
+      national: [85, 80, 82, 85, 70, 75]
+    },
+    gauge: 86.5
+  }
+};
+
+// 当前选中年份
+let currentYear = 2023;
+
+// ========================================
 // 工具函数
 // ========================================
 
@@ -127,7 +247,7 @@ function initNumberAnimations() {
   try {
     const elements = document.querySelectorAll('.stat-value[data-target]');
     Logger.info(`初始化数字动画, 共${elements.length}个元素`);
-    
+
     elements.forEach(el => {
       const target = parseFloat(el.dataset.target);
       if (!isNaN(target)) {
@@ -138,6 +258,89 @@ function initNumberAnimations() {
     });
   } catch (err) {
     Logger.error('初始化数字动画失败', err);
+  }
+}
+
+/**
+ * 更新核心统计数据
+ */
+function updateCoreStats() {
+  try {
+    const stats = YEAR_DATA[currentYear].coreStats;
+
+    const gdpEl = document.getElementById('stat-gdp');
+    const popEl = document.getElementById('stat-population');
+    const urbanEl = document.getElementById('stat-urban');
+    const areaEl = document.getElementById('stat-area');
+
+    if (gdpEl) {
+      gdpEl.dataset.target = stats.gdp;
+      animateNumber(gdpEl, stats.gdp);
+    }
+    if (popEl) {
+      popEl.dataset.target = stats.population;
+      animateNumber(popEl, stats.population);
+    }
+    if (urbanEl) {
+      urbanEl.dataset.target = stats.urbanization;
+      animateNumber(urbanEl, stats.urbanization);
+    }
+    if (areaEl) {
+      areaEl.dataset.target = stats.area;
+      animateNumber(areaEl, stats.area);
+    }
+
+    Logger.info(`核心数据已更新至 ${currentYear}年`);
+  } catch (err) {
+    Logger.error('更新核心数据失败', err);
+  }
+}
+
+/**
+ * 切换年份
+ * @param {number} year - 目标年份
+ */
+function switchYear(year) {
+  if (!YEAR_DATA[year]) {
+    Logger.warn(`年份 ${year} 数据不存在`);
+    return;
+  }
+
+  currentYear = year;
+  Logger.info(`切换到 ${year}年`);
+
+  // 更新按钮状态
+  document.querySelectorAll('.year-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (parseInt(btn.dataset.year) === year) {
+      btn.classList.add('active');
+    }
+  });
+
+  // 更新核心数据
+  updateCoreStats();
+
+  // 更新所有图表数据（平滑过渡，不销毁重建）
+  updateAllCharts();
+}
+
+/**
+ * 初始化年份切换器
+ */
+function initYearSelector() {
+  try {
+    const buttons = document.querySelectorAll('.year-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const year = parseInt(this.dataset.year);
+        if (year !== currentYear) {
+          switchYear(year);
+        }
+      });
+    });
+    Logger.info('年份切换器初始化完成');
+  } catch (err) {
+    Logger.error('初始化年份切换器失败', err);
   }
 }
 
@@ -244,17 +447,17 @@ function safeInitChart(containerId, chartName) {
 function initGDPChart() {
   const chart = safeInitChart('chartGDP', 'GDP柱状图');
   if (!chart) return null;
+
+  chartInstances.gdp = chart;
+  updateGDPChart();
+  return chart;
+}
+
+function updateGDPChart() {
+  if (!chartInstances.gdp) return;
   
   try {
-    const data = [
-      { name: '青秀区', value: 1820 },
-      { name: '兴宁区', value: 680 },
-      { name: '西乡塘区', value: 920 },
-      { name: '江南区', value: 780 },
-      { name: '良庆区', value: 650 },
-      { name: '邕宁区', value: 420 },
-      { name: '武鸣区', value: 380 }
-    ];
+    const data = YEAR_DATA[currentYear].gdp;
     
     const option = {
       ...baseChartOption,
@@ -297,16 +500,16 @@ function initGDPChart() {
               { offset: 1, color: CONFIG.colors.primary }
             ])
           }
-        }
+        },
+        animationDuration: 800,
+        animationEasing: 'cubicOut'
       }]
     };
     
-    chart.setOption(option);
+    chartInstances.gdp.setOption(option, true);
     hideLoading('chartGDP');
-    return chart;
   } catch (err) {
-    Logger.error('GDP柱状图配置失败', err);
-    return null;
+    Logger.error('GDP柱状图更新失败', err);
   }
 }
 
@@ -314,11 +517,20 @@ function initGDPChart() {
 function initPopulationChart() {
   const chart = safeInitChart('chartPopulation', '人口增长折线图');
   if (!chart) return null;
+
+  chartInstances.population = chart;
+  updatePopulationChart();
+  return chart;
+}
+
+function updatePopulationChart() {
+  if (!chartInstances.population) return;
   
   try {
-    const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
-    const population = [734.5, 751.8, 774.2, 798.6, 826.5, 857.3, 887.7];
-    const growth = [2.1, 2.4, 3.0, 3.2, 3.5, 3.7, 3.5];
+    const popData = YEAR_DATA[currentYear].population;
+    const years = popData.years;
+    const population = popData.population;
+    const growth = popData.growth;
     
     const option = {
       ...baseChartOption,
@@ -376,7 +588,9 @@ function initPopulationChart() {
               { offset: 0, color: 'rgba(0, 212, 255, 0.3)' },
               { offset: 1, color: 'rgba(0, 212, 255, 0.05)' }
             ])
-          }
+          },
+          animationDuration: 800,
+          animationEasing: 'cubicOut'
         },
         {
           name: '增长率(%)',
@@ -387,17 +601,17 @@ function initPopulationChart() {
           symbol: 'diamond',
           symbolSize: 8,
           lineStyle: { color: CONFIG.colors.gold, width: 2 },
-          itemStyle: { color: CONFIG.colors.gold }
+          itemStyle: { color: CONFIG.colors.gold },
+          animationDuration: 800,
+          animationEasing: 'cubicOut'
         }
       ]
     };
     
-    chart.setOption(option);
+    chartInstances.population.setOption(option, true);
     hideLoading('chartPopulation');
-    return chart;
   } catch (err) {
-    Logger.error('人口增长折线图配置失败', err);
-    return null;
+    Logger.error('人口增长折线图更新失败', err);
   }
 }
 
@@ -405,11 +619,21 @@ function initPopulationChart() {
 function initInvestmentChart() {
   const chart = safeInitChart('chartInvestment', '固定资产投资图');
   if (!chart) return null;
+
+  chartInstances.investment = chart;
+  updateInvestmentChart();
+  return chart;
+}
+
+function updateInvestmentChart() {
+  if (!chartInstances.investment) return;
   
   try {
-    const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
-    const data2024 = [180, 210, 280, 320, 350, 380, 420, 390, 410, 450, 480, 520];
-    const data2025 = [220, 250, 310, 380, 410, 450, 490, 460, 480, 520, 560, 0];
+    const invData = YEAR_DATA[currentYear].investment;
+    const months = invData.months;
+    const prevYear = currentYear - 1;
+    const dataCurrent = invData.current;
+    const dataPrevious = invData.previous;
     
     const option = {
       ...baseChartOption,
@@ -420,7 +644,7 @@ function initInvestmentChart() {
         textStyle: { color: '#fff' }
       },
       legend: {
-        data: ['2024年', '2025年'],
+        data: [prevYear + '年', currentYear + '年'],
         textStyle: { color: 'rgba(255, 255, 255, 0.7)' },
         top: 5,
         right: 10
@@ -442,9 +666,9 @@ function initInvestmentChart() {
       },
       series: [
         {
-          name: '2024年',
+          name: prevYear + '年',
           type: 'line',
-          data: data2024,
+          data: dataPrevious,
           smooth: true,
           lineStyle: { color: 'rgba(168, 85, 247, 0.5)', width: 2 },
           itemStyle: { color: CONFIG.colors.accent },
@@ -453,12 +677,14 @@ function initInvestmentChart() {
               { offset: 0, color: 'rgba(168, 85, 247, 0.2)' },
               { offset: 1, color: 'rgba(168, 85, 247, 0.02)' }
             ])
-          }
+          },
+          animationDuration: 800,
+          animationEasing: 'cubicOut'
         },
         {
-          name: '2025年',
+          name: currentYear + '年',
           type: 'line',
-          data: data2025,
+          data: dataCurrent,
           smooth: true,
           lineStyle: { color: CONFIG.colors.success, width: 3 },
           itemStyle: { color: CONFIG.colors.success },
@@ -467,17 +693,17 @@ function initInvestmentChart() {
               { offset: 0, color: 'rgba(34, 197, 94, 0.3)' },
               { offset: 1, color: 'rgba(34, 197, 94, 0.05)' }
             ])
-          }
+          },
+          animationDuration: 800,
+          animationEasing: 'cubicOut'
         }
       ]
     };
     
-    chart.setOption(option);
+    chartInstances.investment.setOption(option, true);
     hideLoading('chartInvestment');
-    return chart;
   } catch (err) {
-    Logger.error('固定资产投资图配置失败', err);
-    return null;
+    Logger.error('固定资产投资图更新失败', err);
   }
 }
 
@@ -485,8 +711,17 @@ function initInvestmentChart() {
 function initMapChart() {
   const chart = safeInitChart('chartMap', '发展雷达图');
   if (!chart) return null;
+
+  chartInstances.map = chart;
+  updateMapChart();
+  return chart;
+}
+
+function updateMapChart() {
+  if (!chartInstances.map) return;
   
   try {
+    const radarData = YEAR_DATA[currentYear].radar;
     const option = {
       ...baseChartOption,
       tooltip: {
@@ -526,7 +761,7 @@ function initMapChart() {
         type: 'radar',
         data: [
           {
-            value: [92, 88, 85, 90, 78, 82],
+            value: radarData.nanning,
             name: '南宁市发展指数',
             symbol: 'circle',
             symbolSize: 8,
@@ -540,7 +775,7 @@ function initMapChart() {
             }
           },
           {
-            value: [85, 80, 82, 85, 70, 75],
+            value: radarData.national,
             name: '全国平均',
             symbol: 'circle',
             symbolSize: 6,
@@ -548,7 +783,9 @@ function initMapChart() {
             itemStyle: { color: CONFIG.colors.accent },
             areaStyle: { color: 'rgba(168, 85, 247, 0.1)' }
           }
-        ]
+        ],
+        animationDuration: 800,
+        animationEasing: 'cubicOut'
       }],
       legend: {
         data: ['南宁市发展指数', '全国平均'],
@@ -557,12 +794,10 @@ function initMapChart() {
       }
     };
     
-    chart.setOption(option);
+    chartInstances.map.setOption(option, true);
     hideLoading('chartMap');
-    return chart;
   } catch (err) {
-    Logger.error('发展雷达图配置失败', err);
-    return null;
+    Logger.error('发展雷达图更新失败', err);
   }
 }
 
@@ -570,13 +805,17 @@ function initMapChart() {
 function initIndustryChart() {
   const chart = safeInitChart('chartIndustry', '产业结构饼图');
   if (!chart) return null;
+
+  chartInstances.industry = chart;
+  updateIndustryChart();
+  return chart;
+}
+
+function updateIndustryChart() {
+  if (!chartInstances.industry) return;
   
   try {
-    const data = [
-      { value: 8.2, name: '第一产业' },
-      { value: 28.5, name: '第二产业' },
-      { value: 63.3, name: '第三产业' }
-    ];
+    const data = YEAR_DATA[currentYear].industry;
     
     const option = {
       ...baseChartOption,
@@ -623,16 +862,16 @@ function initIndustryChart() {
               { offset: 1, color: CONFIG.chartColors[index + 3] || CONFIG.chartColors[0] }
             ])
           }
-        }))
+        })),
+        animationDuration: 800,
+        animationEasing: 'cubicOut'
       }]
     };
     
-    chart.setOption(option);
+    chartInstances.industry.setOption(option, true);
     hideLoading('chartIndustry');
-    return chart;
   } catch (err) {
-    Logger.error('产业结构饼图配置失败', err);
-    return null;
+    Logger.error('产业结构饼图更新失败', err);
   }
 }
 
@@ -640,7 +879,15 @@ function initIndustryChart() {
 function initWordCloudChart() {
   const chart = safeInitChart('chartWordCloud', '热点词云图');
   if (!chart) return null;
-  
+
+  chartInstances.wordCloud = chart;
+  updateWordCloudChart();
+  return chart;
+}
+
+function updateWordCloudChart() {
+  if (!chartInstances.wordCloud) return;
+
   try {
     const words = [
       { name: '智慧城市', value: 100 },
@@ -668,7 +915,7 @@ function initWordCloudChart() {
       { name: '人才引进', value: 40 },
       { name: '营商环境', value: 38 }
     ];
-    
+
     const option = {
       backgroundColor: 'transparent',
       tooltip: {
@@ -702,13 +949,11 @@ function initWordCloudChart() {
         data: words
       }]
     };
-    
-    chart.setOption(option);
+
+    chartInstances.wordCloud.setOption(option, true);
     hideLoading('chartWordCloud');
-    return chart;
   } catch (err) {
-    Logger.error('热点词云图配置失败', err);
-    return null;
+    Logger.error('热点词云图更新失败', err);
   }
 }
 
@@ -716,8 +961,17 @@ function initWordCloudChart() {
 function initGaugeChart() {
   const chart = safeInitChart('chartGauge', '发展指数仪表盘');
   if (!chart) return null;
-  
+
+  chartInstances.gauge = chart;
+  updateGaugeChart();
+  return chart;
+}
+
+function updateGaugeChart() {
+  if (!chartInstances.gauge) return;
+
   try {
+    const gaugeValue = YEAR_DATA[currentYear].gauge;
     const option = {
       backgroundColor: 'transparent',
       series: [
@@ -784,17 +1038,17 @@ function initGaugeChart() {
             textShadowColor: CONFIG.colors.primary,
             textShadowBlur: 10
           },
-          data: [{ value: 86.5, name: '综合发展指数' }]
+          data: [{ value: gaugeValue, name: '综合发展指数' }],
+          animationDuration: 1000,
+          animationEasing: 'cubicOut'
         }
       ]
     };
-    
-    chart.setOption(option);
+
+    chartInstances.gauge.setOption(option, true);
     hideLoading('chartGauge');
-    return chart;
   } catch (err) {
-    Logger.error('发展指数仪表盘配置失败', err);
-    return null;
+    Logger.error('发展指数仪表盘更新失败', err);
   }
 }
 
@@ -802,27 +1056,75 @@ function initGaugeChart() {
 // 图表实例管理
 // ========================================
 let charts = [];
+let chartInstances = {
+  gdp: null,
+  population: null,
+  investment: null,
+  map: null,
+  industry: null,
+  wordCloud: null,
+  gauge: null
+};
+
+/**
+ * 更新所有图表数据
+ */
+function updateAllCharts() {
+  Logger.info('开始更新所有图表数据...');
+
+  // 更新GDP柱状图
+  if (chartInstances.gdp) {
+    updateGDPChart();
+  }
+
+  // 更新人口增长折线图
+  if (chartInstances.population) {
+    updatePopulationChart();
+  }
+
+  // 更新固定资产投资图
+  if (chartInstances.investment) {
+    updateInvestmentChart();
+  }
+
+  // 更新雷达图
+  if (chartInstances.map) {
+    updateMapChart();
+  }
+
+  // 更新产业结构饼图
+  if (chartInstances.industry) {
+    updateIndustryChart();
+  }
+
+  // 更新仪表盘
+  if (chartInstances.gauge) {
+    updateGaugeChart();
+  }
+
+  Logger.info('所有图表数据更新完成');
+}
 
 /**
  * 初始化所有图表
  */
 function initAllCharts() {
   Logger.info('开始初始化所有图表...');
-  
+
   const chartInitFunctions = [
-    { fn: initGDPChart, name: 'GDP柱状图' },
-    { fn: initPopulationChart, name: '人口增长图' },
-    { fn: initInvestmentChart, name: '投资图' },
-    { fn: initMapChart, name: '雷达图' },
-    { fn: initIndustryChart, name: '产业饼图' },
-    { fn: initWordCloudChart, name: '词云图' },
-    { fn: initGaugeChart, name: '仪表盘' }
+    { fn: initGDPChart, name: 'GDP柱状图', key: 'gdp' },
+    { fn: initPopulationChart, name: '人口增长图', key: 'population' },
+    { fn: initInvestmentChart, name: '投资图', key: 'investment' },
+    { fn: initMapChart, name: '雷达图', key: 'map' },
+    { fn: initIndustryChart, name: '产业饼图', key: 'industry' },
+    { fn: initWordCloudChart, name: '词云图', key: 'wordCloud' },
+    { fn: initGaugeChart, name: '仪表盘', key: 'gauge' }
   ];
-  
+
   let successCount = 0;
   let failCount = 0;
-  
-  chartInitFunctions.forEach(({ fn, name }) => {
+
+  chartInitFunctions.forEach(({ fn, name, key }) => {
     try {
       const chart = fn();
       if (chart) {
@@ -836,7 +1138,7 @@ function initAllCharts() {
       failCount++;
     }
   });
-  
+
   Logger.info(`图表初始化完成: 成功${successCount}个, 失败${failCount}个`);
 }
 
@@ -861,25 +1163,28 @@ function handleResize() {
 // ========================================
 document.addEventListener('DOMContentLoaded', function() {
   Logger.info('=== 南宁市智慧城市数据中心启动 ===');
-  
+
   try {
     // 初始化时间
     updateTime();
     setInterval(updateTime, 1000);
     Logger.info('时间模块初始化完成');
-    
+
     // 初始化粒子效果
     initParticles();
-    
+
+    // 初始化年份切换器
+    initYearSelector();
+
     // 初始化数字动画
     setTimeout(initNumberAnimations, 500);
-    
+
     // 初始化图表
     setTimeout(initAllCharts, 300);
-    
+
     // 监听窗口大小变化
     window.addEventListener('resize', handleResize);
-    
+
     Logger.info('=== 系统初始化完成 ===');
   } catch (err) {
     Logger.error('系统初始化失败', err);
