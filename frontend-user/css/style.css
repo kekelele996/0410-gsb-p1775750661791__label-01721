@@ -181,6 +181,43 @@ body {
   text-shadow: 0 0 10px var(--color-primary);
 }
 
+/* Year Switcher */
+.year-switcher {
+  position: absolute;
+  left: 50%;
+  transform: translateX(180px);
+  display: flex;
+  gap: 10px;
+}
+
+.year-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border-glow);
+  background: rgba(13, 33, 55, 0.8);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.3s ease;
+}
+
+.year-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 15px var(--shadow-glow);
+}
+
+.year-btn.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 212, 255, 0.1) 100%);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 
+    0 0 10px var(--shadow-glow),
+    inset 0 0 10px rgba(0, 212, 255, 0.1);
+  text-shadow: 0 0 8px var(--color-primary);
+}
+
 /* Main Content */
 .main-content {
   flex: 1;
