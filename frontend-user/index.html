@@ -18,6 +18,11 @@
       <div class="header-decoration left"></div>
       <h1 class="header-title">南宁市智慧城市数据中心</h1>
       <div class="header-decoration right"></div>
+      <div class="year-selector">
+        <button class="year-btn" data-year="2021">2021</button>
+        <button class="year-btn" data-year="2022">2022</button>
+        <button class="year-btn active" data-year="2023">2023</button>
+      </div>
       <div class="header-time">
         <div class="date" id="currentDate"></div>
         <div class="time" id="currentTime"></div>
@@ -69,22 +74,22 @@
             <!-- Core Stats -->
             <div class="center-stats">
               <div class="stat-item">
-                <div class="stat-value" data-target="5834.2">0</div>
+                <div class="stat-value" id="stat-gdp" data-target="5834.2">0</div>
                 <span class="stat-unit">亿元</span>
                 <div class="stat-label">地区生产总值</div>
               </div>
               <div class="stat-item">
-                <div class="stat-value gold" data-target="887.7">0</div>
+                <div class="stat-value gold" id="stat-population" data-target="887.7">0</div>
                 <span class="stat-unit">万人</span>
                 <div class="stat-label">常住人口</div>
               </div>
               <div class="stat-item">
-                <div class="stat-value green" data-target="98.5">0</div>
+                <div class="stat-value green" id="stat-urban" data-target="98.5">0</div>
                 <span class="stat-unit">%</span>
                 <div class="stat-label">城镇化率</div>
               </div>
               <div class="stat-item">
-                <div class="stat-value purple" data-target="2218">0</div>
+                <div class="stat-value purple" id="stat-area" data-target="2218">0</div>
                 <span class="stat-unit">km²</span>
                 <div class="stat-label">建成区面积</div>
               </div>
